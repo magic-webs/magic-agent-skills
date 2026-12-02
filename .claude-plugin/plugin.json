@@ -1,0 +1,11 @@
+{
+  "name": "magic-agent",
+  "description": "Skills for operating a Magic Agent workspace through the Magic Agent MCP server: agents and routing, catalogue and knowledge, record books and leads, alerts, marketing, Instagram, inbox and platform administration.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Magic Webs"
+  },
+  "homepage": "https://github.com/magic-webs/magic-agent-skills",
+  "repository": "https://github.com/magic-webs/magic-agent-skills",
+  "keywords": ["magic-agent", "mcp", "whatsapp", "ai-agents", "skills"]
+}

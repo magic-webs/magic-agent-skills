@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates magic-agent/references/tools.md from the MCP server's own tool definitions.
+// Regenerates skills/magic-agent/references/tools.md from the MCP server's own tool definitions.
 // Usage: node scripts/generate-tool-reference.mjs [path-to-magic-agent-web]
 
 import fs from "node:fs";
@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
 const web = path.resolve(process.argv[2] ?? path.join(root, "..", "magic-agent-web"));
-const out = path.join(root, "magic-agent", "references", "tools.md");
+const out = path.join(root, "skills", "magic-agent", "references", "tools.md");
 
 const require = createRequire(path.join(web, "package.json"));
 const { z } = await import(pathToFileURL(require.resolve("zod")).href);

@@ -1,0 +1,14 @@
+{
+  "name": "magic-agent-skills",
+  "owner": {
+    "name": "Magic Webs"
+  },
+  "plugins": [
+    {
+      "name": "magic-agent",
+      "source": "./",
+      "description": "Skills for operating a Magic Agent workspace through the Magic Agent MCP server.",
+      "version": "1.0.0"
+    }
+  ]
+}
