@@ -1,6 +1,6 @@
 ---
 name: magic-agent-admin
-description: Magic Agent platform administration through the MCP server, for an admin sign-in only — onboarding a new company (create_workspace, issue_workspace_password), suspending, archiving or deleting tenants, auditing which customers have logged in (workspace_access_report), platform-wide model spend, and broadcasting push/email/SMS notifications to workspace owners. Use when managing customer accounts across the platform rather than configuring one workspace.
+description: Magic Agent platform administration through the MCP server, for an admin sign-in only — onboarding a new company (create_workspace, create_user, issue_workspace_password), creating and listing end users, suspending, archiving or deleting tenants, auditing which customers have logged in (workspace_access_report), platform-wide model spend, and broadcasting push/email/SMS notifications to workspace owners. Use when managing customer accounts across the platform rather than configuring one workspace.
 ---
 
 # Platform administration
@@ -14,10 +14,19 @@ The tenant-level tools (`issue_workspace_password`, `set_workspace_access`, `set
 ## Onboarding a company
 
 1. `create_workspace name, ownerName, description, industry, supportPhone/supportEmail, website, address, locale, timezone, currency, facts`. Defaults are en-GB / Europe/London / GBP — set `en-IN`, `Asia/Kolkata`, `INR` for Indian businesses. A well-described workspace produces better agents before any are configured.
-2. `issue_workspace_password workspace: "<slug>"` — returns the password **once** (stored hashed). Username is the slug. Hand it to the operator immediately; the company must change it on first sign-in.
+2. Give them a login. `create_user email, name, workspaces: ["<slug>"]` for a person who signs in with their email (see End users), or `issue_workspace_password workspace: "<slug>"` — returns the password **once** (stored hashed). Username is the slug. Hand it to the operator immediately; the company must change it on first sign-in.
 3. Continue with `magic-agent-workspace-setup`, passing `workspace` on every call.
 
 Re-issuing a password revokes every live session for that workspace.
+
+## End users
+
+A user is a customer's own email login, the same as **Users** in the admin console. One user can own several workspaces.
+
+- `list_users search?, workspace?` — check here first; an email can only have one login.
+- `create_user email, name?, workspaces: ["<slug>", …], password?` — the workspaces must exist. Leave `password` out to generate one. It is returned **once** and nothing is emailed, so hand it to the operator immediately.
+
+Changing a user's workspaces, resetting their password and removing them are done in the admin console.
 
 ## Suspending and removing
 

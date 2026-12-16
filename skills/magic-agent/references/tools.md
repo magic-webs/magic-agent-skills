@@ -99,7 +99,7 @@ Create a specialist agent. It starts as a draft and receives no traffic until it
 | rules | `string[]` | Hard 'always' instructions |
 | guardrails | `string[]` | Hard 'never' instructions |
 | escalationPolicy | `string` |  |
-| model | `string` | Admin only; everyone else gets the default, anthropic/claude-haiku-5.5 |
+| model | `string` | Admin only; everyone else gets the default, meta/muse-ember-1.1 |
 | builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages"[]` | Defaults to a sensible set including transfer_to_agent |
 
 ### `update_agent`
@@ -1233,7 +1233,7 @@ The latest Instagram and Facebook comments and story mentions the automations sa
 
 ### `create_workspace`
 
-Onboard a new company. This is the first step for a new customer: the workspace holds its own agents, catalogue, knowledge and channels, and nothing is shared with any other workspace. Fill in description, industry and facts properly — they reach every agent's system prompt, so a well-described workspace produces better agents before any of them is configured. Follow with issue_workspace_password to give the company its own login.
+Onboard a new company. This is the first step for a new customer: the workspace holds its own agents, catalogue, knowledge and channels, and nothing is shared with any other workspace. Fill in description, industry and facts properly — they reach every agent's system prompt, so a well-described workspace produces better agents before any of them is configured. Follow with create_user to give the owner an email login, or issue_workspace_password for a login under the workspace slug.
 
 | Argument | Type | Notes |
 | --- | --- | --- |
@@ -1255,6 +1255,25 @@ Onboard a new company. This is the first step for a new customer: the workspace 
 ### `issue_workspace_password`
 
 Generate the company's own login for a workspace and return it. The password is shown exactly once and only ever stored hashed, so pass it on immediately — there is no way to read it again, only to issue a new one. Doing this revokes every live session for that workspace and requires the company to change the password on first sign-in. The username is the workspace slug.
+
+### `create_user`
+
+Add a customer's own login, as on the Users page of the admin console. The person signs in with their email and password and owns every workspace listed, switching between them from the sidebar. The workspaces must already exist — create_workspace first for a new company. Leave password out to have a strong one generated; it is returned once and only its hash is kept, so pass it on immediately. No email is sent to the person. Fails if the email already has a login — check with list_users.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **email** | `string` | The email they sign in with |
+| name | `string` | The person's name |
+| **workspaces** | `string[]` | Slugs of the workspaces they own. Required — no default. |
+| password | `string` | At least 12 characters. Omit to generate one. |
+
+### `list_users` [read-only]
+
+Customers' own logins, newest first: email, name, the workspaces each one owns, whether two-factor is on, whether they have a passkey, and when and on what (web, iOS or Android) they last signed in. A platform team member without full access sees only the users they created. Company logins issued with issue_workspace_password are separate — see workspace_access_report.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| search | `string` | Match part of an email or name |
 
 ### `set_workspace_access`
 
@@ -1321,3 +1340,70 @@ The notifications sent, scheduled or drafted for customers, newest first, with h
 | Argument | Type | Notes |
 | --- | --- | --- |
 | limit | `integer` | Default 20 |
+
+## Flows (platform team)
+
+### `list_flows` [read-only]
+
+The workspace's button flows: name, whether each is on, how many steps it has and what starts it. Platform team only.
+
+### `get_flow` [read-only]
+
+One flow in full: its steps, the connections between them, triggers and the offer-to-continue settings. Read it before update_flow. Platform team only.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **flow** | `string` | Flow name or id |
+
+### `create_flow`
+
+Create a button flow, optionally with its whole graph. A flow needs exactly one 'start' step, connected to the first step; every message button needs an edge leaving through its option id; conditions leave through 'yes' and 'no'. Steps without x/y are laid out left to right. It is created off; pass activate to turn it on once it has nothing left to fix. Platform team only.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **name** | `string` |  |
+| description | `string` | Notes for the team |
+| nodes | `{ id: string, type: "start" \| "message" \| "ask" \| "condition" \| "action" \| "ai" \| "human" \| "flow" \| "end", label?: string, text?: string, header?: string, footer?: string, options?: { id: string, title: string, description?: string }[], listButton?: string, linkUrl?: string, linkText?: string, field?: string, validate?: "text" \| "number" \| "email" \| "phone" \| "date", condition?: { kind: "field" \| "tag" \| "hours" \| "channel", field?: string, op?: "is_set" \| "not_set" \| "equals" \| "contains", value?: string, days?: integer[], from?: string, to?: string }, action?: "tag" \| "field" \| "record", tag?: string, value?: string, recordBook?: string, values?: { key: string, value: string }[], agent?: string, note?: string, department?: "sales" \| "support" \| "accounts" \| "other", goToFlow?: string, x?: number, y?: number }[]` | Omit for a starter flow: Start → one welcome message |
+| edges | `{ source: string, handle?: string, target: string }[]` |  |
+| triggers | `{ keywords?: string[], intent?: string, onGreeting?: boolean, aiCanStart?: boolean, ads?: "none" \| "any" \| "listed", adIds?: string[] }` |  |
+| resume | `{ enabled: boolean, text?: string, yes?: string, no?: string }` |  |
+| activate | `boolean` |  |
+
+### `update_flow`
+
+Change a flow. Anything omitted is kept. Passing nodes replaces every step, and passing edges replaces every connection, so send the whole graph from get_flow with your changes. Triggers merge field by field. A flow that is on must stay free of issues. Platform team only.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **flow** | `string` | Flow name or id |
+| name | `string` |  |
+| description | `string` |  |
+| nodes | `{ id: string, type: "start" \| "message" \| "ask" \| "condition" \| "action" \| "ai" \| "human" \| "flow" \| "end", label?: string, text?: string, header?: string, footer?: string, options?: { id: string, title: string, description?: string }[], listButton?: string, linkUrl?: string, linkText?: string, field?: string, validate?: "text" \| "number" \| "email" \| "phone" \| "date", condition?: { kind: "field" \| "tag" \| "hours" \| "channel", field?: string, op?: "is_set" \| "not_set" \| "equals" \| "contains", value?: string, days?: integer[], from?: string, to?: string }, action?: "tag" \| "field" \| "record", tag?: string, value?: string, recordBook?: string, values?: { key: string, value: string }[], agent?: string, note?: string, department?: "sales" \| "support" \| "accounts" \| "other", goToFlow?: string, x?: number, y?: number }[]` |  |
+| edges | `{ source: string, handle?: string, target: string }[]` |  |
+| triggers | `{ keywords?: string[], intent?: string, onGreeting?: boolean, aiCanStart?: boolean, ads?: "none" \| "any" \| "listed", adIds?: string[] }` |  |
+| resume | `{ enabled: boolean, text?: string, yes?: string, no?: string }` |  |
+
+### `set_flow_status`
+
+Turn a flow on ('active') or off ('paused'). It cannot be turned on while it has issues — get_flow and update_flow show them. Platform team only.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **flow** | `string` | Flow name or id |
+| **status** | `"active" \| "paused" \| "draft"` |  |
+
+### `duplicate_flow`
+
+Copy a flow as a new draft, without its attachments. Platform team only.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **flow** | `string` | Flow name or id |
+
+### `delete_flow` [destructive]
+
+Delete a flow and its attachments. Customers part-way through it are answered by the AI from their next message. Cannot be undone — set_flow_status 'paused' keeps it. Platform team only.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **flow** | `string` | Flow name or id |
