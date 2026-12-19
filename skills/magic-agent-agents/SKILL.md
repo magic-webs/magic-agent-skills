@@ -15,6 +15,8 @@ Load the `magic-agent` skill first for the platform model.
 | `routingDescription` | The only line the front desk reads when choosing a specialist. Write a **condition**: "Hand over to me when the customer asks about home loans, EMIs or partner banks." Not a job description. |
 | `status` | `draft` (no traffic) → `active` → `paused`. Only active agents receive handoffs. |
 | `acceptsHandoff` | `false` removes it from every routing roster |
+| `workingHours` | `{ days: [1..6], from: "09:00", to: "18:00" }` in workspace time (0 = Sunday); `null` removes. A specialist outside its hours gets no handoffs and its conversations fall back to the front desk. The front desk still answers. |
+| `awayMessage` | Front desk only: sent before its reply outside its `workingHours`, at most once per 12 hours per conversation |
 | `objective`, `jobDescription` | Goal, and step-by-step: how it opens, what it collects, how it closes |
 | `greeting` | First line when it takes over |
 | `rules` / `guardrails` | Hard "always" / "never" instructions. **Each replaces the whole list.** |

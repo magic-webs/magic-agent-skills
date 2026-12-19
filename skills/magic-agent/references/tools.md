@@ -115,6 +115,8 @@ Change any part of an agent. Omitted fields are left alone. Set status to 'activ
 | role | `string` |  |
 | routingDescription | `string` |  |
 | acceptsHandoff | `boolean` | False takes the agent out of every routing roster |
+| workingHours | `{ days: integer[], from: string, to: string } \| null` | When this agent works. Outside it a specialist gets no handoffs and its conversations go back to the front desk; the front desk keeps answering but sends awayMessage first. null removes the hours. |
+| awayMessage | `string` | Front desk only: sent before its reply outside its workingHours, at most once every 12 hours per conversation. Empty string removes it. |
 | objective | `string` |  |
 | jobDescription | `string` |  |
 | greeting | `string` |  |
