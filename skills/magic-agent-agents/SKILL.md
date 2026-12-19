@@ -66,6 +66,14 @@ The front desk cannot be set to draft and always keeps `transfer_to_agent`. It c
 
 Fix wrong answers at the source: `mark_answer_wrong` with `correctAnswer` (from the business, never invented), or `answer_knowledge_gap`.
 
+## Scheduled tasks
+
+`list_agent_tasks`, `save_agent_task`, `delete_agent_task`: jobs an agent runs on its own — "send me a morning summary at 9". At the set time it reads the workspace (recent conversations, orders, lead stages, the next week's appointments) and posts a short report to its chat in the mobile app, with a push and an optional `email`. It only reads and reports; it never messages customers or changes anything, so a task that asks it to "follow up with everyone" just produces a report.
+
+- `repeat` is `daily`, `weekly` (with `days`, 0 is Sunday) or `monthly` (with `dayOfMonth` 1–28); `time` is `HH:MM` in the workspace timezone.
+- Pass `task` (title or id) to replace one; `paused: true` keeps it without running. At most 10 per agent.
+- `list_agent_tasks` shows `nextRun`, `lastResult` and `lastError` — check it after the first run.
+
 ## Welcome menu
 
 `get_welcome_menu` / `update_welcome_menu`: what the front desk sends instead of an AI reply when a chat opens with only a greeting. Up to 3 options are WhatsApp buttons; 4–10 become a list behind `buttonText`. Titles cut to 20 chars, descriptions to 72. `options: []` keeps buttons following the live agents.

@@ -171,6 +171,42 @@ Send a message as a test customer and get the agent's real reply — the same en
 | session | `string` | Conversation to continue. Defaults to one per agent, so repeated calls carry on the same thread. |
 | restart | `boolean` | Wipe the thread first and start from a clean conversation |
 
+## Agent tasks
+
+### `list_agent_tasks` [read-only]
+
+An agent's scheduled tasks: what each asks for, when it repeats, when it runs next, and its last report or error.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **agent** | `string` | Agent name or id |
+
+### `save_agent_task`
+
+Create a scheduled task for an agent, or replace one (pass `task`). The agent reads the workspace's conversations, orders and appointments at that time and posts a short report to its chat in the app, with a push notification and an optional email. It only reads and reports. At most 10 tasks per agent.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **agent** | `string` | Agent name or id |
+| task | `string` | Existing task title or id, to replace it |
+| **title** | `string` |  |
+| **prompt** | `string` | What the agent should report on |
+| **repeat** | `"daily" \| "weekly" \| "monthly"` |  |
+| **time** | `string` | HH:MM, workspace local time |
+| days | `integer[]` | Weekly: 0 is Sunday |
+| dayOfMonth | `integer` | Monthly: 1 to 28 |
+| email | `string` | Also email each report here |
+| paused | `boolean` |  |
+
+### `delete_agent_task` [destructive]
+
+Remove one of an agent's scheduled tasks.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **agent** | `string` | Agent name or id |
+| **task** | `string` | Task title or id |
+
 ## Catalogue
 
 ### `list_products` [read-only]
