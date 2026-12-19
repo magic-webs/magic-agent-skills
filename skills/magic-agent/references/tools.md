@@ -100,7 +100,7 @@ Create a specialist agent. It starts as a draft and receives no traffic until it
 | guardrails | `string[]` | Hard 'never' instructions |
 | escalationPolicy | `string` |  |
 | model | `string` | Admin only; everyone else gets the default, meta/muse-ember-1.1 |
-| builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages" \| "schedule_callback"[]` | Defaults to a sensible set including transfer_to_agent |
+| builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages" \| "schedule_callback" \| "appointments"[]` | Defaults to a sensible set including transfer_to_agent |
 
 ### `update_agent`
 
@@ -131,7 +131,7 @@ Change any part of an agent. Omitted fields are left alone. Set status to 'activ
 | historyLimit | `integer` |  |
 | knowledgeEnabled | `boolean` |  |
 | knowledgeTopK | `integer` |  |
-| builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages" \| "schedule_callback"[]` | Replaces the whole list |
+| builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages" \| "schedule_callback" \| "appointments"[]` | Replaces the whole list |
 | records | `string[]` | Which record books this agent may file into, by name — ['Membership']. Replaces the whole list; [] takes them all away. Each one gives the agent file_/find_/update_ tools named after it, plus the details to collect. Use list_record_books to see what exists. |
 | status | `"draft" \| "active" \| "paused"` |  |
 
@@ -388,6 +388,46 @@ Replace a record book's incoming URL with a new one, when the old one has leaked
 | Argument | Type | Notes |
 | --- | --- | --- |
 | **book** | `string` | Record book name, plural name, handle or id |
+
+## Appointments
+
+### `get_booking_settings` [read-only]
+
+The opening hours, appointment length, gap, bookings per slot, notice, how far ahead, reminders and address that appointment booking uses. Workspaces that never saved any get the defaults (Mon–Sat 09:00–18:00, 30-minute slots, reminders a day and an hour before).
+
+### `save_booking_settings`
+
+Replace the booking settings. Omitted fields keep their current value. Times are the workspace's local time.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| hours | `{ days: integer[], from: string, to: string }[]` | Blocks of opening hours; replaces the whole list |
+| slotMinutes | `integer` |  |
+| bufferMinutes | `integer` |  |
+| capacity | `integer` | Bookings that may share one time |
+| minNoticeMinutes | `integer` |  |
+| maxDaysAhead | `integer` |  |
+| reminders | `"60" \| "180" \| "1440" \| "2880"[]` | Minutes before the start: 2880, 1440, 180 or 60 |
+| location | `string` | Address shown in reminders; empty removes it |
+
+### `list_appointments` [read-only]
+
+Appointments agents have booked, soonest first for upcoming and latest first for past. Each has an id for set_appointment_status.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| status | `"booked" \| "completed" \| "no_show" \| "cancelled"` | Defaults to booked |
+| past | `boolean` | True for ones that have already started |
+| limit | `integer` |  |
+
+### `set_appointment_status`
+
+Mark an appointment done, a no-show, cancelled, or booked again. Anything but booked stops its reminders.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **appointment** | `string` | Appointment id from list_appointments |
+| **status** | `"booked" \| "completed" \| "no_show" \| "cancelled"` |  |
 
 ## Payments
 

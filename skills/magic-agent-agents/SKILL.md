@@ -22,7 +22,7 @@ Load the `magic-agent` skill first for the platform model.
 | `rules` / `guardrails` | Hard "always" / "never" instructions. **Each replaces the whole list.** |
 | `tone` | Partial object, merged with stored: `formality`, `emoji`, `responseLength`, `languages`, `mirrorUserLanguage`, `humanVoice`, `traits`, `avoid` |
 | `escalationPolicy` | When to call `escalate_to_human` |
-| `builtinTools` | Replaces the whole list. Keys: `search_knowledge`, `search_products`, `get_product_requirements`, `save_contact_detail`, `escalate_to_human`, `transfer_to_agent`, `rich_messages`, `schedule_callback` (schedule, list and cancel messages to the customer at a later local time) |
+| `builtinTools` | Replaces the whole list. Keys: `search_knowledge`, `search_products`, `get_product_requirements`, `save_contact_detail`, `escalate_to_human`, `transfer_to_agent`, `rich_messages`, `schedule_callback` (schedule, list and cancel messages to the customer at a later local time), `appointments` (book from the opening hours in `save_booking_settings`) |
 | `records` | Record books this agent may file into, by name; gives it `file_/find_/update_<handle>`. Replaces the whole list. |
 | `knowledgeEnabled`, `knowledgeTopK` | Retrieval on/off and depth |
 | `promptOverride` | Appended verbatim to the system prompt — last resort |

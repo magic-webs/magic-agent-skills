@@ -12,7 +12,8 @@ Load the `magic-agent` skill first for the platform model.
 A record book defines something agents collect. Each one gives the agents switched on for it `file_<handle>`, `find_<handle>` (if `allowLookup`) and `update_<handle>` (if `allowUpdate`).
 
 - Every workspace has **Orders** (handle `order`) for things sold out of the catalogue. Edit its fields and stages like any other book.
-- A membership, appointment, site visit, callback, or a quotation for work not in the catalogue each get **their own book** — not Orders.
+- A membership, site visit, callback, or a quotation for work not in the catalogue each get **their own book** — not Orders.
+- Appointments at set times usually want **native appointments** instead of a book: `save_booking_settings` (opening hours, slot length, bookings per slot, reminders), then `appointments` in the agent's `builtinTools` gives it `find_free_slots`, `book_appointment`, `list_my_appointments`, `reschedule_appointment` and `cancel_appointment`. Reminders go to the customer before each one. `list_appointments` and `set_appointment_status` work the list. Use a book only when the business confirms each request by hand.
 
 ### Create one
 
