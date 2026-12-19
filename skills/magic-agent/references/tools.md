@@ -100,7 +100,7 @@ Create a specialist agent. It starts as a draft and receives no traffic until it
 | guardrails | `string[]` | Hard 'never' instructions |
 | escalationPolicy | `string` |  |
 | model | `string` | Admin only; everyone else gets the default, meta/muse-ember-1.1 |
-| builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages"[]` | Defaults to a sensible set including transfer_to_agent |
+| builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages" \| "schedule_callback"[]` | Defaults to a sensible set including transfer_to_agent |
 
 ### `update_agent`
 
@@ -129,7 +129,7 @@ Change any part of an agent. Omitted fields are left alone. Set status to 'activ
 | historyLimit | `integer` |  |
 | knowledgeEnabled | `boolean` |  |
 | knowledgeTopK | `integer` |  |
-| builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages"[]` | Replaces the whole list |
+| builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages" \| "schedule_callback"[]` | Replaces the whole list |
 | records | `string[]` | Which record books this agent may file into, by name — ['Membership']. Replaces the whole list; [] takes them all away. Each one gives the agent file_/find_/update_ tools named after it, plus the details to collect. Use list_record_books to see what exists. |
 | status | `"draft" \| "active" \| "paused"` |  |
 
