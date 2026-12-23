@@ -819,6 +819,18 @@ Removes a handover rule. Conversations it already assigned keep their assignee.
 
 ## Leads
 
+### `get_follow_up_timing` [read-only]
+
+When the follow-up desk messages a customer who has gone quiet: the workspace's own schedule, or the standard timing.
+
+### `set_follow_up_timing`
+
+Set when the follow-up desk messages a customer who stays silent, as one to three waits in hours. [2, 3] sends the 1st 2 hours after the last message and the 2nd 3 hours after the 1st. Each wait is at least 1 hour and together they are at most 23, because WhatsApp stops free-form messages after 24. Replaces the whole schedule. They stop when the customer replies or the lead is won or lost, and the desk still skips one that is not worth sending.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **hours** | `number[] \| null` | Hours to wait before each follow-up, in order. Null goes back to the standard timing. |
+
 ### `list_lead_stages` [read-only]
 
 The workspace's lead pipeline in order: each stage's description (what the follow-up desk files a quiet conversation against), whether it is open or a terminal won/lost stage, and how many leads sit there now.

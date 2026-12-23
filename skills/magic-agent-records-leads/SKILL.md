@@ -52,6 +52,7 @@ Keys are connected in the console's Integrations page — never via MCP. `get_pa
 
 Every conversation is a lead. The follow-up desk reads it about an hour after it goes quiet, files it at the stage whose **description** matches the transcript, and sends at most a couple of nudges while the stage is `open`. Won/lost stages are never nudged.
 
+- `set_follow_up_timing hours: [2, 3]` sends the 1st follow-up 2 hours after the last message and the 2nd 3 hours after the 1st. One to three waits, each at least 1 hour, 23 in total. `hours: null` goes back to the standard timing; `get_follow_up_timing` reads it.
 - Empty pipeline: `seed_default_lead_stages`.
 - `create_lead_stage name, description, outcome: "open"|"won"|"lost", after: "<stage>"|"start"`.
 - Descriptions are **tests**, not labels: "A site visit has been booked for a specific date" — not "Site visit".
