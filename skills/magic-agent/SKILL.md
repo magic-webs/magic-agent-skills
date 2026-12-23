@@ -64,7 +64,7 @@ After changing configuration, test it the way a customer would: `chat_with_agent
 | Alerts by WhatsApp template or email | `magic-agent-alerts` |
 | Marketing templates, greetings, events, birthdays, contacts | `magic-agent-marketing` |
 | Instagram / Facebook comment rules, moderation, story replies | `magic-agent-instagram` |
-| Inbox: conversations, replying, assigning, handover rules, usage | `magic-agent-inbox` |
+| Inbox: conversations, replying, assigning, team members, handover rules, usage | `magic-agent-inbox` |
 | Platform admin: tenants, logins, broadcasts | `magic-agent-admin` |
 
 Every tool's full arguments: [references/tools.md](references/tools.md).

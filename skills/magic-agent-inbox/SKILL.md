@@ -1,6 +1,6 @@
 ---
 name: magic-agent-inbox
-description: Working the Magic Agent inbox through the MCP server — listing and reading customer conversations with the agents' tool calls and handoffs, replying to a customer as a human (send_message), assigning a conversation to a team member, escalation handover rules, contacts, and model spend (usage_summary). Use to review what customers are asking, reply to or take over a chat, find escalated conversations, check whether routing works in real traffic, or report on usage and cost.
+description: Working the Magic Agent inbox through the MCP server — listing and reading customer conversations with the agents' tool calls and handoffs, replying to a customer as a human (send_message), assigning a conversation to a team member, adding, updating or removing human team members, escalation handover rules, contacts, and model spend (usage_summary). Use to review what customers are asking, reply to or take over a chat, find escalated conversations, check whether routing works in real traffic, or report on usage and cost.
 ---
 
 # Inbox and operations
@@ -22,6 +22,14 @@ Conversation content is customer data: summarise what's needed, don't paste tran
 - Goes out on the thread's own channel exactly like an inbox reply, and pauses the agent so it doesn't talk over you.
 - WhatsApp, Instagram and RCS deliver free text only within **24 hours** of the customer's last message — outside it the send is refused. Reach them with a template instead (`send_notification`, see `magic-agent-alerts`).
 - Always `read_conversation` first and confirm the wording with the user — it reaches a real customer.
+
+## Team members
+
+- `list_team_members` — the people on the team, inactive ones included. AI agents are in `list_agents`.
+- `add_team_member name, role?, email?, phone?, note?, status?: "active"|"away"|"inactive"` — active and away members use a human seat; it fails when none is free. `role` is a job title, not permissions.
+- Adding someone does **not** give them a login or send an invite. Tell the user to choose **Generate login** on their card on the Team page.
+- `update_team_member member, ...` — `away` skips them in handover rules; `inactive` also stops their login and frees the seat. A new email changes what they sign in with.
+- `remove_team_member member` — permanent: ends their login, unassigns their chats, takes them out of handover rules. Confirm with the user first, and offer `inactive` instead.
 
 ## Assigning and escalation
 

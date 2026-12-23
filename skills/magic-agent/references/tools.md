@@ -99,7 +99,7 @@ Create a specialist agent. It starts as a draft and receives no traffic until it
 | rules | `string[]` | Hard 'always' instructions |
 | guardrails | `string[]` | Hard 'never' instructions |
 | escalationPolicy | `string` |  |
-| model | `string` | Admin only; everyone else gets the default, meta/muse-ember-1.1 |
+| model | `string` | Admin only; everyone else gets the default, anthropic/claude-haiku-5.5 |
 | builtinTools | `"search_knowledge" \| "search_products" \| "get_product_requirements" \| "save_contact_detail" \| "escalate_to_human" \| "transfer_to_agent" \| "rich_messages" \| "schedule_callback" \| "appointments"[]` | Defaults to a sensible set including transfer_to_agent |
 
 ### `update_agent`
@@ -328,6 +328,7 @@ Change what a record collects, what stages it moves through, or whether it is li
 | purpose | `string` |  |
 | fields | `{ key: string, label: string, type: "text" \| "number" \| "select" \| "boolean" \| "date", required: boolean, options?: string[], example?: string }[]` | Replaces the whole list |
 | stages | `string[]` | Replaces the whole list. The first is where a new record starts. |
+| tableColumns | `string[]` | The columns the records page shows, in order; every other detail stays in the record's own view. Field keys, plus #serial, #reference, #about, #phone, #email, #company, #stage and #filed. An empty list restores the default. |
 | referencePrefix | `string` |  |
 | referenceStyle | `"random" \| "serial"` | Applies to records filed from now on. |
 | allowLookup | `boolean` |  |
@@ -736,6 +737,47 @@ What the workspace has spent on model calls, by day, agent and channel. Costs ar
 | Argument | Type | Notes |
 | --- | --- | --- |
 | days | `integer` | Default 30 |
+
+## Team
+
+### `list_team_members` [read-only]
+
+The people on the workspace's team (human agents), inactive ones included: name, role, email, phone, note and status. For AI agents use list_agents.
+
+### `add_team_member`
+
+Adds a person to the team, so conversations and handover rules can be assigned to them. Active and away members each use a human seat on the plan; it fails when none is free. This does not give them a login or send an invite: the workspace admin does that with Generate login on the Team page.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **name** | `string` |  |
+| role | `string` | Job title, such as 'Sales manager'. Default 'Team'. Does not set permissions |
+| email | `string` | Used for their login if one is generated later |
+| phone | `string` | With country code |
+| note | `string` |  |
+| status | `"active" \| "away" \| "inactive"` | Default active |
+
+### `update_team_member`
+
+Changes a team member's details or status. Anything omitted is kept. Away skips them in handover rules; inactive also stops their login working and frees their seat. Changing the email changes what they sign in with, if they have a login. The admin cannot be set to inactive.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **member** | `string` | Team member name, email or id |
+| name | `string` |  |
+| role | `string` | Job title. Does not set permissions |
+| email | `string` | Empty string clears it |
+| phone | `string` | Empty string clears it |
+| note | `string` | Empty string clears it |
+| status | `"active" \| "away" \| "inactive"` |  |
+
+### `remove_team_member` [destructive]
+
+Removes a person from the team for good: their login and open sessions end, their conversations become unassigned, and they leave every handover rule (a rule left with nobody is turned off). Replies they sent stay. To keep them on the list, set them inactive with update_team_member instead. The admin cannot be removed.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| **member** | `string` | Team member name, email or id |
 
 ## Handover
 

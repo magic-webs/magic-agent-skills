@@ -12,7 +12,7 @@ Agent Skills that teach an AI assistant to operate a Magic Agent workspace effic
 | [magic-agent-alerts](skills/magic-agent-alerts/SKILL.md) | WhatsApp and email alerts on events |
 | [magic-agent-marketing](skills/magic-agent-marketing/SKILL.md) | Marketing templates, greetings, events, birthdays, contacts |
 | [magic-agent-instagram](skills/magic-agent-instagram/SKILL.md) | Instagram and Facebook comment rules and moderation |
-| [magic-agent-inbox](skills/magic-agent-inbox/SKILL.md) | Conversations, human replies, assignment, handover rules, usage |
+| [magic-agent-inbox](skills/magic-agent-inbox/SKILL.md) | Conversations, human replies, assignment, team members, handover rules, usage |
 | [magic-agent-admin](skills/magic-agent-admin/SKILL.md) | Platform administration (admin sign-in only) |
 
 Setting up takes two parts on every platform: **install the skills** (the know-how) and **connect the MCP server** (the tools). The skills do nothing without the connection.
