@@ -30,6 +30,7 @@ Without a sendable template, greetings and reminders are saved as **drafts** and
 - Any other lowercase `{{word}}` is custom — give it a realistic value in `examples` (Meta reviews with it).
 - Body < 1,024 chars. Meta rejects a body that **starts or ends with a variable** or has **two variables side by side**.
 - Optional `header` (text) or `headerMedia` (image ≤ 5 MB JPG/PNG or video ≤ 16 MB MP4), `footer` (≤ 60 chars, no variables), up to 10 `buttons`: `quick_reply`, ≤ 2 `url`, ≤ 1 `phone`, labels ≤ 25 chars. A quick reply labelled "Stop messages" unsubscribes the tapper.
+- Carousel: pass `cards`, 2–10 of `{media: {type, url}, body, buttons}`. Every card needs the same kind of media (public `url`), text ≤ 160 chars with no variables, and 1–2 buttons of the same types in the same order. No `header`, `footer` or outer `buttons`. `cards` replaces them all, so to change one send every card, reusing the media urls from `list_marketing_templates`; `cards: null` makes it a standard template again. `cardRatio`: `square` | `portrait` | `landscape`.
 - `category` defaults to `marketing` (billing rate follows it).
 
 Status in `list_marketing_templates`: `NOT_APPLIED` → apply; `PENDING` → wait; `REJECTED` → read the reason, fix, re-apply; `CHANGED` → edited after approval, stops sending until re-applied.

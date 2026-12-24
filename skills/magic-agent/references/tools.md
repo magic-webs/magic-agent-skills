@@ -1133,7 +1133,7 @@ Have the marketing desk write a template in the company's voice. Returns name an
 
 ### `save_marketing_template`
 
-Create a template, or change one when `template` names it (omitted fields keep their value). Variables are written {{name}}, {{business}}, {{event}}, and for an event's reminders {{date}}, {{venue}} and {{message}}. Any other lowercase word in braces, like {{city}} or {{course_name}}, is a custom variable: give each one a value in `examples` — Meta reviews the template with it, and it is sent wherever a campaign does not fill it from the contact. Optional header — plain text, or an image or video through headerMedia — and footer (plain text, 60 characters, no variables) and up to 10 buttons: quick replies, at most 2 website links and 1 call button, labels up to 25 characters. A quick reply labelled "Stop messages" unsubscribes whoever taps it. Saving does not submit it: apply_marketing_template does. Editing the text or parts of an approved template stops it sending until the change is applied.
+Create a template, or change one when `template` names it (omitted fields keep their value). Variables are written {{name}}, {{business}}, {{event}}, and for an event's reminders {{date}}, {{venue}} and {{message}}. Any other lowercase word in braces, like {{city}} or {{course_name}}, is a custom variable: give each one a value in `examples` — Meta reviews the template with it, and it is sent wherever a campaign does not fill it from the contact. Optional header — plain text, or an image or video through headerMedia — and footer (plain text, 60 characters, no variables) and up to 10 buttons: quick replies, at most 2 website links and 1 call button, labels up to 25 characters. A quick reply labelled "Stop messages" unsubscribes whoever taps it. For a carousel, pass `cards`: 2 to 10 swipeable cards under the body, each with its own image or video, text and buttons; a carousel has no header, footer or buttons outside its cards. Saving does not submit it: apply_marketing_template does. Editing the text or parts of an approved template stops it sending until the change is applied.
 
 | Argument | Type | Notes |
 | --- | --- | --- |
@@ -1149,6 +1149,8 @@ Create a template, or change one when `template` names it (omitted fields keep t
 | headerMedia | `{ type: "image" \| "video", url: string } \| null` | An image (JPG or PNG, up to 5 MB) or video (MP4, up to 16 MB) shown above the body in place of a text header. null removes it. |
 | footer | `string` | A small grey line under the body. Empty string removes it. |
 | buttons | `any[]` | Replaces every button; [] removes them. Each is {type:'quick_reply', text}, {type:'url', text, url} or {type:'phone', text, phone}. |
+| cards | `{ media: { type: "image" \| "video", url: string }, body: string, buttons: any[] }[] \| null` | Makes it a carousel. 2 to 10 cards, each {media:{type, url}, body, buttons}: the same kind of media on every card (JPG or PNG up to 5 MB, or MP4 up to 16 MB), body up to 160 characters with no variables, and 1 or 2 buttons whose types and order match on every card (labels and links may differ). Replaces every card, so to change one, send them all, reusing the media urls list_marketing_templates returns. null turns it back into a standard template. |
+| cardRatio | `"square" \| "portrait" \| "landscape"` | The shape of every card's media: square 1:1, portrait 4:5 or landscape 1.91:1. Default square. |
 
 ### `apply_marketing_template`
 
